@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>math-reels map</title>
+  <meta name="description" content="An interactive 3D map of mathematics research results, each with a short AI explainer video.">
+  <link rel="stylesheet" href="brand.css">
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+</head>
+<body>
+  <canvas id="stage" aria-label="3D map of results"></canvas>
+  <div id="scrim" aria-hidden="true"></div>
+  <div id="labels" aria-hidden="true"></div>
+  <div id="tip" role="tooltip" hidden></div>
+
+  <header id="head">
+    <h1 id="title"></h1>
+    <p id="subtitle"></p>
+    <p class="credit"><a id="credit" target="_blank" rel="noopener"></a><a id="catalog" target="_blank" rel="noopener" hidden>results catalogue</a><a id="source" target="_blank" rel="noopener" hidden>source</a></p>
+  </header>
+
+  <div id="search">
+    <input id="q" type="search" placeholder="Search results, subjects, names…" autocomplete="off" spellcheck="false" aria-label="Search results" aria-controls="results">
+    <ul id="results" role="listbox" hidden></ul>
+  </div>
+
+  <nav id="filters" aria-label="Filters">
+    <div id="clusters" class="chips"></div>
+    <div class="row">
+      <select id="kind" aria-label="Kind of result"><option value="">All kinds</option></select>
+      <button id="lean" class="toggle" aria-pressed="false">Lean-formalized</button>
+      <button id="lucky" class="ghost">Surprise me</button>
+      <span id="count" class="count"></span>
+    </div>
+  </nav>
+
+  <p id="hint">Drag to orbit · scroll to zoom · click any tile</p>
+
+  <aside id="panel" aria-live="polite" hidden>
+    <div class="bar">
+      <button id="prev" class="icon" aria-label="Previous result">←</button>
+      <span id="p-rank" class="rank"></span>
+      <button id="next" class="icon" aria-label="Next result">→</button>
+      <button id="close" class="icon" aria-label="Close">✕</button>
+    </div>
+    <h2 id="p-name"></h2>
+    <p id="p-meta" class="meta"></p>
+    <div class="player"><video id="p-video" controls playsinline preload="none"></video><p id="p-novideo" hidden>No explainer for this result.</p></div>
+    <p id="p-desc" class="desc"></p>
+    <h3 id="p-papers-h">Manuscripts</h3>
+    <ul id="p-papers" class="papers"></ul>
+    <p class="links"><a id="p-cat" target="_blank" rel="noopener">Catalogue entry ↗</a></p>
+    <h3 id="p-rel-h">Related results</h3>
+    <ul id="p-related" class="related"></ul>
+  </aside>
+
+  <div id="loading">Loading the map…</div>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
